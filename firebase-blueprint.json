@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and preferences",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "colorKey": { "type": "string" }
+            },
+            "required": ["label", "colorKey"]
+          }
+        }
+      },
+      "required": ["email", "name", "role", "categories"]
+    },
+    "ScheduleItem": {
+      "title": "ScheduleItem",
+      "description": "A task in the visual schedule",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "repeatInterval": { "type": "string" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "completed", "category", "order", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores user profiles and their custom categories"
+    },
+    "/users/{userId}/scheduleItems/{itemId}": {
+      "schema": { "$ref": "#/entities/ScheduleItem" },
+      "description": "Stores the user's visual schedule tasks"
+    }
+  }
+}

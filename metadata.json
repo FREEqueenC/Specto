@@ -1,0 +1,7 @@
+{
+  "name": "specto",
+  "description": "An interactive suite for special education specialists to create visual schedules, sensory-friendly activities, and AI-powered visual supports for students with disabilities.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
